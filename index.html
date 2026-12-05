@@ -216,8 +216,31 @@
       /* ---------- hero ---------- */
       .hero {
         position: relative; overflow: hidden;
-        background: linear-gradient(155deg, #ffe9f5 0%, #fdf3fb 42%, #e3f6fd 78%, #e6fbf6 100%);
+        background:
+          radial-gradient(rgba(255,95,176,.13) 2.4px, transparent 2.9px) 0 0/26px 26px,
+          radial-gradient(rgba(27,134,181,.12) 2.4px, transparent 2.9px) 13px 13px/26px 26px,
+          linear-gradient(155deg, #ffe9f5 0%, #fdf3fb 42%, #e3f6fd 78%, #e6fbf6 100%);
         border-bottom: 3px solid #fff;
+      }
+      /* grid lines only on the figure side / outer edges of the hero,
+         fading out before they reach the text column */
+      .hero::before {
+        content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+        background-image:
+          repeating-linear-gradient(0deg, rgba(124,44,255,.10) 0 1.5px, transparent 1.5px 34px),
+          repeating-linear-gradient(90deg, rgba(124,44,255,.10) 0 1.5px, transparent 1.5px 34px);
+        -webkit-mask-image: linear-gradient(90deg, transparent 52%, #000 78%);
+        mask-image: linear-gradient(90deg, transparent 52%, #000 78%);
+      }
+      @media (max-width: 760px) {
+        /* on phones the text spans full width: keep the grid to the
+           top band (behind the small figure) and the bottom edge only */
+        .hero::before {
+          -webkit-mask-image: linear-gradient(180deg, #000 0 120px, transparent 190px), linear-gradient(0deg, #000 0 34px, transparent 90px);
+          -webkit-mask-composite: source-over;
+          mask-image: linear-gradient(180deg, #000 0 120px, transparent 190px), linear-gradient(0deg, #000 0 34px, transparent 90px);
+          mask-composite: add;
+        }
       }
       .hero-inner {
         max-width: 1080px; margin: 0 auto; padding: 76px 20px 84px;
@@ -599,6 +622,15 @@
     <main id="top">
       <!-- ===== Hero ===== -->
       <div class="hero">
+        <!-- edge / corner decorations only: kept clear of the name, role,
+             lead text and Bienvenue so the text area stays clean -->
+        <svg class="stk" style="top:12px; left:14px" width="20" height="20" viewBox="0 0 24 24" fill="#35d0ba" aria-hidden="true"><path d="M12 0c.9 6.6 3.4 9.9 12 12-8.6 2.1-11.1 5.4-12 12-.9-6.6-3.4-9.9-12-12C8.6 9.9 11.1 6.6 12 0z"/></svg>
+        <svg class="stk d2 hide-sp" style="top:14px; left:44%" width="17" height="17" viewBox="0 0 24 24" fill="#ffc61a" aria-hidden="true"><path d="M12 1l2.6 7.2L22 9.3l-5.6 4.9L18 21.5 12 17.8 6 21.5l1.6-7.3L2 9.3l7.4-1.1z"/></svg>
+        <svg class="stk d1" style="top:12px; right:16px" width="24" height="24" viewBox="0 0 24 24" fill="#ff9bce" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg class="stk d3 hide-sp" style="bottom:16px; left:16px" width="46" height="32" viewBox="0 0 46 32" aria-hidden="true"><rect x="2" y="3" width="42" height="26" rx="4" fill="#7acde5"/><rect x="8" y="8" width="30" height="10" rx="2" fill="#fff"/><circle cx="16" cy="13" r="3.4" fill="#7c2cff"/><circle cx="30" cy="13" r="3.4" fill="#ff5fb0"/><rect x="13" y="22" width="20" height="3" rx="1.5" fill="#fff"/></svg>
+        <svg class="stk d2" style="bottom:18px; right:18px" width="26" height="26" viewBox="0 0 24 24" fill="#35d0ba" aria-hidden="true"><circle cx="12" cy="6.5" r="4"/><circle cx="17.2" cy="10.3" r="4"/><circle cx="15.2" cy="16.5" r="4"/><circle cx="8.8" cy="16.5" r="4"/><circle cx="6.8" cy="10.3" r="4"/><circle cx="12" cy="11.5" r="2.6" fill="#ffc61a"/></svg>
+        <svg class="stk hide-sp" style="bottom:20px; left:46%" width="19" height="19" viewBox="0 0 24 24" fill="#ff9bce" aria-hidden="true"><path d="M12 0c.9 6.6 3.4 9.9 12 12-8.6 2.1-11.1 5.4-12 12-.9-6.6-3.4-9.9-12-12C8.6 9.9 11.1 6.6 12 0z"/></svg>
+        <span class="deco-tag hide-sp" style="bottom:14px; right:64px; transform:rotate(-4deg)" aria-hidden="true">POP!</span>
         <div class="hero-inner">
           <div>
             <p class="hero-script">Bienvenue !</p>
@@ -616,6 +648,9 @@
             </div>
             <svg class="orn orn-star" style="top:-14px; left:-20px" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l2.6 7.2L22 9.3l-5.6 4.9L18 21.5 12 17.8 6 21.5l1.6-7.3L2 9.3l7.4-1.1z"/></svg>
             <svg class="orn orn-heart" style="bottom:-12px; left:-16px" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <svg class="stk d1 hide-sp" style="top:36%; right:-26px" width="26" height="26" viewBox="0 0 24 24" fill="#e84a9c" aria-hidden="true"><path d="M10 19.5a3.5 3.5 0 1 1-2-3.16V5.2L19 3v11.34a3.5 3.5 0 1 1-2-3.16V6.2L10 7.66v11.84z"/></svg>
+            <svg class="stk d2 hide-sp" style="top:44%; left:-30px" width="30" height="35" viewBox="0 0 26 30" aria-hidden="true"><path d="M13 2 C19 2 23 8 23 15 a10 11 0 1 1 -20 0 C3 8 7 2 13 2Z" fill="#ff9bce"/><rect x="7.5" y="9" width="11" height="9" fill="#7ffcec" stroke="#7c2cff" stroke-width="1.6"/><rect x="10" y="11.5" width="2.4" height="2.4" fill="#7c2cff"/><rect x="14" y="11.5" width="2.4" height="2.4" fill="#7c2cff"/><circle cx="7" cy="21.5" r="1.9" fill="#faf296"/><circle cx="13" cy="23" r="1.9" fill="#7acde5"/><circle cx="19" cy="21.5" r="1.9" fill="#7c2cff"/></svg>
+            <svg class="stk d3" style="bottom:-14px; right:-12px" width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M2 11 L9 5.5 V16.5 Z" fill="#7ffcec"/><path d="M28 11 L21 5.5 V16.5 Z" fill="#7ffcec"/><circle cx="15" cy="11" r="6.4" fill="#ff5fb0"/><path d="M11.5 7.5 a5 5 0 0 1 5 6.5" fill="none" stroke="#fff" stroke-width="1.6"/></svg>
             <span class="bubble hide-sp" style="top:-16px; right:-14px; transform:rotate(5deg)" aria-hidden="true">France ♡</span>
           </figure>
         </div>
