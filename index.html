@@ -172,7 +172,12 @@
         .hero-inner { grid-template-columns: 1fr; padding-top: 40px; text-align: center; }
         .hero-lead { margin-left: auto; margin-right: auto; }
         .hero-cta { justify-content: center; }
-        .hero-fig { order: -1; width: min(240px, 70vw); }
+        .hero-fig { order: -1; width: min(280px, 76vw); }
+        .hero-fig .frame { aspect-ratio: 4 / 3; }
+        .hero-fig .frame img {
+          width: 100%; height: 100%;
+          object-fit: cover; object-position: center 30%;
+        }
       }
 
       /* ---------- sections ---------- */
@@ -306,7 +311,11 @@
       .note-card h3 { font-size: clamp(1.3rem, 3.4vw, 1.7rem); margin: 0 0 6px; letter-spacing: .05em; }
       .note-card .fr { font-family: var(--latin); font-style: italic; color: var(--mint-deep); font-size: 1.15rem; margin: 0 0 14px; }
       .note-card p { color: var(--ink-soft); margin: 0 0 1em; }
-      @media (max-width: 760px) { .note-grid { grid-template-columns: 1fr; } .note-fig { transform: none; } }
+      @media (max-width: 760px) {
+        .note-grid { grid-template-columns: 1fr; }
+        .note-fig { transform: none; aspect-ratio: 4 / 3; max-height: 340px; }
+        .note-fig img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+      }
 
       /* podcast */
       .pod-card {
@@ -521,7 +530,7 @@
               <span class="ach-cat chip p" style="box-shadow:none">インタビュー</span>
               <div>
                 <h3>ダシマス（dashimasu.com）</h3>
-                <p>企業インタビュー記事を執筆しています（第一酒造、レントオール福島、荒木組、カーツ、アテツ石灰化工、吉川屋、カジノンなど）。</p>
+                <p>企業インタビュー記事を執筆しています。</p>
               </div>
             </div>
             <div class="ach-item">
