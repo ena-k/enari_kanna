@@ -257,15 +257,32 @@
         .hero-name .ch { transition: none; }
       }
       @media (max-width: 760px) {
-        .hero-inner { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 48px; text-align: center; }
-        .hero-lead { margin-left: auto; margin-right: auto; }
-        .hero-cta { justify-content: center; }
-        .hero-fig { order: -1; width: min(190px, 52vw); }
-        .hero-fig .frame { aspect-ratio: auto; }
+        /* First view: name / role / lead must be visible without scrolling.
+           Keep the whole Eiffel Tower (no crop) but make the figure compact
+           and tighten every vertical rhythm in the hero. */
+        .nav-inner { min-height: 52px; }
+        .hero-inner {
+          grid-template-columns: 1fr; gap: 14px;
+          padding-top: 18px; padding-bottom: 26px; text-align: center;
+        }
+        .hero-fig { order: -1; width: min(118px, 32vw); }
+        .hero-fig .frame { aspect-ratio: auto; border-width: 4px; outline-offset: 5px; }
         .hero-fig .frame img {
           width: 100%; height: auto;
           object-fit: contain; object-position: center center;
         }
+        .hero-script { font-size: 1.3rem; margin-bottom: 0; line-height: 1.3; }
+        .hero-name { font-size: clamp(2.15rem, 11.5vw, 2.7rem); line-height: 1.1; }
+        .hero-role { margin-top: 8px; font-size: 1rem; letter-spacing: .12em; line-height: 1.5; }
+        .hero-lead {
+          margin: 8px auto 0; font-size: .92rem; line-height: 1.75;
+          max-width: 32em;
+        }
+        .hero-cta { justify-content: center; margin-top: 16px; gap: 10px; }
+        .hero-cta .btn { min-height: 44px; padding: 8px 20px; font-size: .92rem; }
+        /* shrink the ornaments that flank the small figure so they
+           don't push the layout or crowd the text */
+        .hero-fig .orn-star { transform: scale(.8); }
       }
 
       /* ---------- sections ---------- */
